@@ -1,0 +1,40 @@
+.search-comment-section {
+    padding: 8px 5px;
+    border: 1px rgb(225, 225, 225) solid;
+}
+
+.fetch-comments-stats {
+    display: none;
+}
+
+.search-comment-section h2 {
+    font-size: larger;
+    font-weight: bold;
+}
+
+.search-comment-section button {
+    padding: 3px 5px;
+    border: 1px solid black;
+}
+.search-comment-section button:hover {
+    background-color: #ececec;
+}
+
+.search-comment-section div,
+.search-comment-section p,
+.search-comment-section h2 {
+    margin: 5px 0;
+}
+
+.search-input {
+    border: 1px solid black !important;
+}
+
+.comment {
+    border-bottom: 1px solid black;
+    padding-bottom: 5px;
+}
+
+.reply-container {
+    padding-left: 2em;
+}
