@@ -93,7 +93,10 @@ class CommentFetcher {
     fetchPageComments = async pageNum => {
         const html = await this.fetchPage(pageNum);
         const data = extractPreloadedState(html);
-        const userToken = data.userToken;
+        const userToken = (
+            typeof data.userToken === 'object'
+                ? data.userToken.value : data.userToken
+        );  // userToken.value if mobile
         const comments = data.commentFull.userCommentList;
         const optimizedComments = comments.map(optimizeCommentData);
         optimizedComments.forEach(e => {
