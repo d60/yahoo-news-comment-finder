@@ -60,8 +60,6 @@ class CommentFetcher {
     initialize = async progressCallback => {
         const initialPage = await fetchInitialPage();
         const metadata = extractPreloadedState(initialPage);
-        this.title = metadata.pageData.pageParam.title;
-        this.atcId = metadata.pageData.pageParam.shcid;
         this.pageCount = Math.ceil(
             metadata.commentFull.parentOnlyCommentTotalCount / COMMENT_COUNT_PER_PAGE
         );
@@ -79,7 +77,7 @@ class CommentFetcher {
     };
 
     fetchPage = async pageNum => {
-        const url = `https://news.yahoo.co.jp/articles/${this.atcId}/comments`;
+        const url = `https://news.yahoo.co.jp/articles/${ARTICLE_ID}/comments`;
         const params = {
             page: pageNum,
             order: 'recommended'
@@ -129,7 +127,7 @@ class CommentFetcher {
     };
 
     fetchReplies = async (commentId, userToken, start) => {
-        const url = `https://news.yahoo.co.jp/api/comment/properties/news_user/articles/${this.atcId}/comments/${commentId}/reply`;
+        const url = `https://news.yahoo.co.jp/api/comment/properties/news_user/articles/${ARTICLE_ID}/comments/${commentId}/reply`;
         const params = {
             start: start,
             results: REPLY_COUNT_PER_REQUEST,
@@ -175,11 +173,4 @@ class CommentFetcher {
         });
         await Promise.all(tasks);
     };
-}
-
-
-class CommentSearcher {
-    constructor (comments) {
-        this.comments = comments;
-    }
 }

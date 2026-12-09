@@ -28,8 +28,11 @@ class CommentsStorage {
         }
 
         if (keys.length > this.max) {
-            const deleteId = keys.shift();  // delete last used item
-            await this.del(deleteId);
+            const exceeded = keys.length - this.max;
+            for (let i = 0; i < exceeded; i++) {
+                const deleteId = keys.shift();  // delete last used item
+                await this.del(deleteId);
+            }
         }
         console.log(keys);
 

@@ -38,3 +38,64 @@
 .reply-container {
     padding-left: 2em;
 }
+
+.search-comment-section .name {
+    font-weight: bold;
+}
+.search-comment-section .vote {
+    display: flex;
+    gap: 5px;
+}
+.search-comment-section .ev,
+.search-comment-section .iv,
+.search-comment-section .nv {
+    display: flex;
+    align-items: center;
+    height: fit-content;
+}
+
+.search-comment-section .ev::before,
+.search-comment-section .iv::before,
+.search-comment-section .nv::before {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    content: "";
+    background-size: contain;
+}
+.search-comment-section .ev::before {
+    background-image: url('https://s.yimg.jp/images/news-web/versions/20261208-5d94356/all/images/icon_comment_empathy_default.png') !important;
+}
+.search-comment-section .iv::before {
+    background-image: url('https://s.yimg.jp/images/news-web/versions/20261208-5d94356/all/images/icon_comment_insights_default.png') !important;
+}
+.search-comment-section .nv::before {
+    background-image: url('https://s.yimg.jp/images/news-web/versions/20261208-5d94356/all/images/icon_comment_negative_default.png') !important;
+}
+
+.search-comment-section button:disabled {
+    color: #d7d7d7;
+    background-color: #fff;
+}
+.search-comment-section button:disabled:hover {
+    color: #d7d7d7;
+    background-color: #fff;
+}
+
+.paginator {
+    display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: fit-content;
+    gap: 3px;
+}
+
+.paginator>button {
+    padding: 0px;
+    height: 32px;
+    aspect-ratio: 1;
+    display: inline-block;
+}
+
+.empty-button {
+    color: #00000000 !important;
+}
