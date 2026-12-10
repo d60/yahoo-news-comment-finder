@@ -1,3 +1,19 @@
+const renderCache = count => {
+    const exportButton = document.querySelector('.export-btn');
+    exportButton.style.display = 'inline';
+    exportButton.onclick = async e => {
+        const type = 'application/json';
+        const text = JSON.stringify(await storage.get());
+        const blob = new Blob([text], {'type': type});
+        const a = document.createElement('a');
+        a.download = `${ARTICLE_ID}_comments.json`;
+        a.href = window.URL.createObjectURL(blob);
+        a.click();
+        a.remove();
+    };
+    document.querySelector('.cache-count').innerText = count;
+}
+
 const loadCache = async () => {
     const cache = await storage.get();
     if (!cache) {
@@ -5,7 +21,7 @@ const loadCache = async () => {
     }
 
     searcher.update(cache);
-    document.querySelector('.cache-count').innerText = cache.length;
+    renderCache(cache.length);
 };
 
 const render4 = () => {
@@ -24,7 +40,7 @@ const render4 = () => {
             </div>
         </div>
         <div>
-            <p>(キャッシュ: <span class="cache-count">0</span>件)</p>
+            <p>キャッシュ: <span class="cache-count">0</span>件<a class="export-btn"><u>Export</u></a></p>
         </div>
 
         <div>
@@ -86,7 +102,7 @@ fetchComments = async () => {
     const comments = commentsFetcher.comments;
     searcher.update(comments);
     await storage.add(comments);
-    document.querySelector('.cache-count').innerText = comments.length;
+    renderCache(comments.length);
 };
 
 window.addEventListener('DOMContentLoaded', e => {

@@ -53,7 +53,7 @@ const fetchInitialPage = async () => {
     const response = await fetch(url);
     const html = await response.text();
     return html;
-}
+};
 
 
 class CommentFetcher {
