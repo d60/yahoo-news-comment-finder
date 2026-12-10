@@ -1,3 +1,5 @@
+<img width=180 src="https://raw.githubusercontent.com/d60/yahoo-news-comment-finder/refs/heads/main/icons/icon128.png">
+
 # yahoo-news-comment-finder
 
 ## About
