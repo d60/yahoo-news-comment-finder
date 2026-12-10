@@ -1,21 +1,3 @@
-// returns callback to show and hide replies
-toggleReplies = parentId => e => {
-    const target = e.target;
-    const clicked = target.classList.contains('clicked');
-    target.classList.toggle('clicked');
-    if (clicked) {
-        target.parentElement.querySelector('.reply-container').remove();
-        return;
-    };
-    const container = document.createElement('div');
-    container.classList.add('reply-container');
-    const replyComments = searcher.getReplies(parentId);
-
-    replyComments.map(c => addComment(container, c));
-    target.parentElement.append(container);
-};
-
-
 class CommentRenderer {
     constructor() {
         this.comments = [];
@@ -43,11 +25,28 @@ class CommentRenderer {
         if (comment.r) {
             const replyButton = document.createElement('button');
             replyButton.innerText = `返信 ${comment.r}件`;
-            replyButton.onclick = toggleReplies(comment.id);
+            replyButton.onclick = this.toggleReplies(comment.id);
             commentElem.append(replyButton);
         }
 
         parent.append(commentElem);
+    };
+
+    // returns callback to show and hide replies
+    toggleReplies = parentId => e => {
+        const target = e.target;
+        const clicked = target.classList.contains('clicked');
+        target.classList.toggle('clicked');
+        if (clicked) {
+            target.parentElement.querySelector('.reply-container').remove();
+            return;
+        };
+        const container = document.createElement('div');
+        container.classList.add('reply-container');
+        const replyComments = searcher.getReplies(parentId);
+
+        replyComments.map(c => this.addComment(container, c));
+        target.parentElement.append(container);
     };
 
     update = comments => {
