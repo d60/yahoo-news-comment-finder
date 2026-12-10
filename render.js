@@ -19,7 +19,19 @@ class CommentRenderer {
 
         nameElem.innerText = comment.n;
         textElem.innerText = comment.t;
-        voteElem.innerHTML = `<span class="ev">${comment.ev}</span> <span class="iv">${comment.iv}</span> <span class="nv">${comment.nv}</span>`;
+
+        // votes
+        const evElem = document.createElement('span');
+        evElem.innerText = comment.ev;
+        evElem.classList.add('ev');
+        const ivElem = document.createElement('span');
+        ivElem.innerText = comment.iv;
+        ivElem.classList.add('iv');
+        const nvElem = document.createElement('span');
+        nvElem.innerText = comment.nv;
+        nvElem.classList.add('nv');
+        voteElem.append(evElem, ivElem, nvElem);
+
         commentElem.append(nameElem, textElem, voteElem);
 
         if (comment.r) {
