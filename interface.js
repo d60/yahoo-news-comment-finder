@@ -34,7 +34,7 @@ const render4 = () => {
         <div class="fetch-comments-stats">
             <p>取得済みコメント数: <span class="fetched-comment-count">0</span></p>
             <div>
-                <span class="fetch-comment-message"></span>...
+                <span class="fetch-comment-message"></span>
                 <progress class="fetch-comment-progress" min=0 max=100 value=0></progress>
                 <span class="fetch-comment-percentage">0</span>%
             </div>
@@ -93,9 +93,9 @@ fetchComments = async () => {
     };
     const commentsFetcher = new CommentFetcher();
     await commentsFetcher.initialize(progressCallback);
-    progressMsgEl.innerText = 'コメント取得中';
+    progressMsgEl.innerText = 'コメント取得中...';
     await commentsFetcher.fetchAllComments();
-    progressMsgEl.innerText = '返信取得中';
+    progressMsgEl.innerText = '返信取得中...';
     await commentsFetcher.fetchAllReplies();
     progressMsgEl.innerText = '取得完了';
 
