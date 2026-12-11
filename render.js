@@ -4,7 +4,7 @@ class CommentRenderer {
         this.cur = 0;
         this.cnt = 0;
         this.max = 10;
-        // show 3 pages prev and next
+        // show 2 pages prev and next
         this.paginatorDelta = 2;
     }
 
