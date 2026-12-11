@@ -106,6 +106,7 @@ fetchComments = async () => {
 };
 
 window.addEventListener('DOMContentLoaded', e => {
+    initializeArticleId();
     render4();
     loadCache();
 });
